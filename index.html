@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Kumari ❤️</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:'Segoe UI',sans-serif;
+        background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        overflow:hidden;
+    }
+
+    .card{
+        background:white;
+        width:440px;
+        padding:30px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 15px 40px rgba(0,0,0,0.2);
+        animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+        0%,100%{transform:translateY(0)}
+        50%{transform:translateY(-10px)}
+    }
+
+    .teddy{
+        font-size:85px;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+        0%,100%{transform:translateY(0)}
+        50%{transform:translateY(-12px)}
+    }
+
+    h1{color:#ff4d6d;margin:10px 0;}
+
+    .line{
+        font-size:19px;
+        color:#333;
+        margin-top:15px;
+        min-height:70px;
+        font-weight:600;
+        transition:0.5s;
+    }
+
+    button{
+        margin-top:15px;
+        padding:10px 22px;
+        border:none;
+        background:#ff4d6d;
+        color:white;
+        border-radius:25px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{background:#ff1e4d;}
+
+    .heart{
+        position:absolute;
+        color:#ff4d6d;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall{
+        from{transform:translateY(-100px)}
+        to{transform:translateY(100vh)}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="teddy">🧸</div>
+    <h1>Kumari ❤️</h1>
+
+    <div class="line" id="line">
+        Tap the teddy… it has secrets for you 💕
+    </div>
+
+    <button onclick="nextLine()">Tap Teddy 💋</button>
+</div>
+
+<script>
+const lines = [
+ "Kumari… every time you text me, my whole mood changes ❤️",
+ "Your smile lives rent-free in my mind ✨",
+ "If I were beside you now, I’d just sit close and hold your hand 🫶",
+ "You make my calm moments softer and my wild thoughts sweeter 💞",
+ "Sometimes I just want to pull you closer and never let go 🤗",
+ "Careful… keep being this adorable and I might get addicted to you 😘"
+];
+
+let i=0;
+function nextLine(){
+    document.getElementById("line").innerText = lines[i];
+    i=(i+1)%lines.length;
+}
+
+// floating hearts
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},600);
+</script>
+
+</body>
+</html>
